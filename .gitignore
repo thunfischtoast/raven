@@ -1,0 +1,54 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/
+.claude/
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.aider*
+.env
+
+hackery
+env
+*/__pycache__
+fastapi/database
+*.log
+*.pyc
+data
+raw_data*
+data_anon*
+database_backup.sql
+database_backup
+data_backup/*
+raven-backend/data
+raven-backend/.venv
+raven-backend/.venv*
+
+# Git worktrees
+.worktrees/
+
+# Test artifacts
+raven-backend/htmlcov/
+raven-backend/.coverage
+raven-backend/.pytest_cache/
+raven-frontend/coverage/
+e2e/node_modules/
+e2e/playwright-report/
+e2e/test-results/

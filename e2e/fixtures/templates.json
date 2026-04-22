@@ -1,0 +1,15 @@
+[
+    {
+        "name": "E2E_BasicReport",
+        "model_schema": {
+            "title": "E2E_BasicReport",
+            "type": "object",
+            "properties": {
+                "diagnosis": { "type": "string", "description": "Primary diagnosis" },
+                "diagnosis__source": { "type": "string", "description": "Source sentence" },
+                "severity": { "type": "string", "description": "Severity" },
+                "severity__source": { "type": "string", "description": "Source sentence" }
+            }
+        }
+    }
+]

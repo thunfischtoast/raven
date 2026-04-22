@@ -1,0 +1,86 @@
+services:
+  db:
+    image: postgres:17.2
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-raven}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+    ports:
+      - 5432:5432
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-raven}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  raven-backend:
+    build:
+      context: raven-backend
+      dockerfile: Dockerfile
+    ports:
+      - "8002:8002"
+    environment:
+      - POSTGRES_HOST=db
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=${POSTGRES_USER:-postgres}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}
+      - POSTGRES_DB=${POSTGRES_DB:-raven}
+      - ENV=development
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:0.5.7
+    container_name: ollama
+    profiles:
+      - dev
+    volumes:
+      - ollama:/root/.ollama
+    ports:
+      - "11434:11434"
+    environment:
+      - OLLAMA_HOST=0.0.0.0
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+  ollama-caddy:
+    build:
+      context: ollama-caddy/
+      dockerfile: Dockerfile
+    container_name: ollama-caddy
+    profiles:
+      - production
+    volumes:
+      - ollama:/root/.ollama
+    ports:
+      - "11434:80"
+    environment:
+      # Intentionally NOT using ${VAR:?...} here: the ollama-caddy service is
+      # gated behind the "production" profile, so devs without it in .env
+      # should still be able to run `docker compose up` / `down` on the
+      # default (dev) profile. Startup validation happens in
+      # ollama-caddy/start_server.sh, which fails with a clear message
+      # pointing at `caddy hash-password` if either value is unset.
+      - CADDY_USERNAME=${CADDY_USERNAME:-}
+      - CADDY_PASSWORD_HASH=${CADDY_PASSWORD_HASH:-}
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+volumes:
+  pgdata:
+  ollama:

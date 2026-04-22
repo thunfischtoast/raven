@@ -1,0 +1,36 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-added-large-files
+        args: ["--maxkb=500"]
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-yaml
+      - id: check-json
+      - id: check-merge-conflict
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.6.9
+    hooks:
+      - id: ruff
+        args: ["--fix"]
+        files: ^raven-backend/.*\.py$
+      - id: ruff-format
+        files: ^raven-backend/.*\.py$
+
+  - repo: local
+    hooks:
+      - id: prettier
+        name: prettier
+        entry: bash -c 'cd raven-frontend && npx prettier --write .'
+        language: system
+        files: ^raven-frontend/.*\.(ts|svelte|json|md|css)$
+        pass_filenames: false
+
+      - id: eslint
+        name: eslint
+        entry: bash -c 'cd raven-frontend && npx eslint --fix .'
+        language: system
+        files: ^raven-frontend/.*\.(ts|svelte)$
+        pass_filenames: false

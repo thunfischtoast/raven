@@ -1,0 +1,18 @@
+{
+    "id": "gen-test-1",
+    "model": "meta-llama/llama-3.2-3b-instruct:free",
+    "choices": [
+        {
+            "message": {
+                "role": "assistant",
+                "content": "{\"diagnosis\": \"pneumonia\", \"diagnosis__source\": \"Patient has pneumonia.\"}"
+            },
+            "finish_reason": "stop"
+        }
+    ],
+    "usage": {
+        "prompt_tokens": 50,
+        "completion_tokens": 30,
+        "total_tokens": 80
+    }
+}

@@ -1,0 +1,18 @@
+[
+    {
+        "text": "Thorax-CT: Kein Hinweis auf Pneumonie. Kein Pleuraerguss. Normalbefund.",
+        "hash": "e2e_hash_001",
+        "patient_id": "E2E_PAT001",
+        "modality": "CT",
+        "report_number_day": 1,
+        "date": "2026-04-01T10:00:00"
+    },
+    {
+        "text": "CT-Abdomen: Mäßige Splenomegalie, ansonsten unauffällige intraabdominelle Organe.",
+        "hash": "e2e_hash_002",
+        "patient_id": "E2E_PAT002",
+        "modality": "CT",
+        "report_number_day": 1,
+        "date": "2026-04-02T10:00:00"
+    }
+]

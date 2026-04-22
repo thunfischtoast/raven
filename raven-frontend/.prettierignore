@@ -1,0 +1,9 @@
+# UIkit attribute declarations - upstream-style shape, keep as-is.
+src/uikit.d.ts
+
+# Build outputs
+dist/
+coverage/
+
+# Lockfiles (prettier's default output is fine)
+package-lock.json
